@@ -93,7 +93,10 @@ h3 { font-size: 1.25rem; font-weight: 750; }
   font-size: clamp(3rem, 16.2vw, 9.6rem); line-height: .9; white-space: nowrap;
   -webkit-text-stroke: .022em var(--ink); paint-order: stroke fill;
   text-shadow: .045em .05em 0 var(--shade), .06em .068em 0 var(--ink); }
-@media (min-width: 900px) { .sign .block { font-size: min(9.6rem, 9.4vw); } .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(280px, 1.12fr); } }
+/* size the sign to its own column (container units), so it can never run into the photo (LESSONS #11) */
+.hero-copy { container-type: inline-size; }
+@supports (font-size: 1cqi) { .sign .block { font-size: min(18.4cqi, 9.6rem); } }
+@media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr); } }
 .hero h1 { font-family: var(--font-body); font-weight: 750; font-stretch: 100%; font-size: clamp(1.35rem, 1.05rem + 1vw, 1.9rem); line-height: 1.15; max-width: 20ch; letter-spacing: -.015em; }
 .status { display: flex; align-items: center; gap: .6rem; font-weight: 600; }
 .status .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex: none; }
