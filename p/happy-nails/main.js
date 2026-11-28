@@ -7,8 +7,10 @@
   if (toggle && nav) {
     const behind = [...document.querySelectorAll('main, footer, .skip, .brand, .header-cta')]; // everything except the open menu + its toggle (LESSONS #10)
     const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const mobile = matchMedia('(max-width: 860px)');
     const set = (open, refocus) => {
       toggle.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); document.body.style.overflow = open ? 'hidden' : '';
+      if (mobile.matches) nav.toggleAttribute('inert', !open); // closing links leave the tab order at once, not after the 350 ms fade (LESSONS #10)
       behind.forEach((el) => (open ? el.setAttribute('inert', '') : el.removeAttribute('inert')));
       if (open) nav.querySelector('a')?.focus(); else if (refocus) toggle.focus();
     };
@@ -20,7 +22,7 @@
       if (h) { h.setAttribute('tabindex', '-1'); setTimeout(() => h.focus({ preventScroll: true }), 50); }
     });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) set(false, true); });
-    matchMedia('(min-width: 861px)').addEventListener('change', (m) => { if (m.matches && isOpen()) set(false); }); // menu open while widening
+    matchMedia('(min-width: 861px)').addEventListener('change', (m) => { if (m.matches) { if (isOpen()) set(false); nav.removeAttribute('inert'); } }); // desktop nav is never inert
   }
 
   // reveal on scroll: use data-reveal on ONE or two signature moments only (DESIGN-RULES §6 bans fade-up on every section).

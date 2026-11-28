@@ -64,7 +64,7 @@ section { padding-block: var(--s8); }
 /* buttons: min 44px tap target */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 48px; padding: .75em 1.4em; border-radius: var(--radius); text-decoration: none; font-weight: 600; border: 1px solid currentColor; transition: transform .2s var(--ease-out), background-color .2s; }
 .btn-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-.btn:active { transform: scale(.97); transition-duration: .12s; }
+@media (prefers-reduced-motion: no-preference) { .btn:active { transform: scale(.97); transition-duration: .12s; } }
 
 /* media boxes keep their space (no layout shift) */
 .media { position: relative; overflow: hidden; background: var(--surface); }

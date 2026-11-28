@@ -273,3 +273,28 @@ body { padding-bottom: 0; }
   .js .receipt .receipt-total { font-size: 1.05rem; line-height: 1.25; }
   .js body:has(.receipt.has-items) { padding-bottom: 120px; }
 }
+
+/* --- review fixes (Codex, build 3) --- */
+.group-h { display: flex; align-items: center; gap: .75rem; font-size: clamp(1.45rem, 1.2rem + .8vw, 1.85rem); font-weight: 800; }
+.group-toggle { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 48px; cursor: pointer; font: inherit; }
+.group-toggle:focus-visible { outline: 3px solid var(--pink-deep); outline-offset: 3px; border-radius: 8px; }
+.group-toggle::after { content: ""; margin-left: auto; width: 12px; height: 12px; border-right: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); transform: rotate(-135deg) translate(-3px, -3px); }
+.group-toggle[aria-expanded="false"]::after { transform: rotate(45deg) translate(-3px, -3px); }
+.review-toggle { display: none; }
+@media (max-width: 999px) {
+  .js .receipt { grid-template-columns: 1fr auto; }
+  .js .receipt .receipt-total { grid-column: 1 / -1; grid-row: 2; font-size: 1.05rem; }
+  .js .receipt h3 { grid-row: 1; grid-column: 1; }
+  .js .receipt .btn { grid-column: 2; grid-row: 1; }
+  .js .receipt .review-toggle { display: inline-flex; grid-column: 1; grid-row: 3; align-items: center; min-height: 44px; background: none; border: 0; padding: 0; color: var(--pink-deep); font-weight: 700; text-decoration: underline; }
+  .js .receipt .clear { grid-column: 2; grid-row: 3; justify-self: end; min-height: 44px; }
+  .js .receipt.show-items .receipt-items { display: grid; grid-column: 1 / -1; grid-row: 4; max-height: 40vh; overflow: auto; }
+  .js body:has(.receipt.has-items) { padding-bottom: calc(var(--receipt-h, 140px) + 24px); }
+  .js html:has(.receipt.has-items), html:has(.receipt.has-items) { scroll-padding-bottom: calc(var(--receipt-h, 140px) + 24px); }
+}
+.brand, .nav a, .address a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { .btn:active { transform: none !important; transition: none !important; } }
+@media (max-width: 999px) {
+  .js .receipt .btn { white-space: nowrap; font-size: .92rem; padding: .55em 1em; }
+  .js .receipt .review-toggle, .js .receipt .clear { white-space: nowrap; font-size: .92rem; }
+}

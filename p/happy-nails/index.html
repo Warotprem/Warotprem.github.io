@@ -88,7 +88,7 @@
       <li><a href="#m-gelx"><picture class="ph"><source type="image/avif" srcset="img/bubble-gelx-360.avif 360w, img/bubble-gelx-720.avif 720w, img/bubble-gelx-1125.avif 1125w" sizes="112px"><source type="image/webp" srcset="img/bubble-gelx-360.webp 360w, img/bubble-gelx-720.webp 720w, img/bubble-gelx-1125.webp 1125w" sizes="112px"><img src="img/bubble-gelx-720.jpg" srcset="img/bubble-gelx-360.jpg 360w, img/bubble-gelx-720.jpg 720w, img/bubble-gelx-1125.jpg 1125w" sizes="112px" width="1125" height="2000" alt="Long pink and red Gel-X nails" loading="lazy" decoding="async"></picture><span>Gel-X</span></a></li>
       <li><a href="#m-shellac"><picture class="ph"><source type="image/avif" srcset="img/bubble-french-360.avif 360w, img/bubble-french-720.avif 720w, img/bubble-french-1200.avif 1200w" sizes="112px"><source type="image/webp" srcset="img/bubble-french-360.webp 360w, img/bubble-french-720.webp 720w, img/bubble-french-1200.webp 1200w" sizes="112px"><img src="img/bubble-french-720.jpg" srcset="img/bubble-french-360.jpg 360w, img/bubble-french-720.jpg 720w, img/bubble-french-1200.jpg 1200w" sizes="112px" width="1200" height="1600" alt="White almond nails with delicate art" loading="lazy" decoding="async"></picture><span>French &amp; shellac</span></a></li>
       <li><a href="#m-pedicure"><picture class="ph"><source type="image/avif" srcset="img/bubble-pedicure-360.avif 360w, img/bubble-pedicure-720.avif 720w, img/bubble-pedicure-1200.avif 1200w" sizes="112px"><source type="image/webp" srcset="img/bubble-pedicure-360.webp 360w, img/bubble-pedicure-720.webp 720w, img/bubble-pedicure-1200.webp 1200w" sizes="112px"><img src="img/bubble-pedicure-720.jpg" srcset="img/bubble-pedicure-360.jpg 360w, img/bubble-pedicure-720.jpg 720w, img/bubble-pedicure-1200.jpg 1200w" sizes="112px" width="2000" height="1466" alt="Freshly painted toenails" loading="lazy" decoding="async"></picture><span>Pedicure</span></a></li>
-      <li><a href="#m-waxing"><picture class="ph"><source type="image/avif" srcset="img/bubble-waxing-360.avif 360w, img/bubble-waxing-720.avif 720w, img/bubble-waxing-1200.avif 1200w" sizes="112px"><source type="image/webp" srcset="img/bubble-waxing-360.webp 360w, img/bubble-waxing-720.webp 720w, img/bubble-waxing-1200.webp 1200w" sizes="112px"><img src="img/bubble-waxing-720.jpg" srcset="img/bubble-waxing-360.jpg 360w, img/bubble-waxing-720.jpg 720w, img/bubble-waxing-1200.jpg 1200w" sizes="112px" width="1500" height="2000" alt="Clients relaxing in the salon&#x27;s massage chairs" loading="lazy" decoding="async"></picture><span>Waxing &amp; tints</span></a></li>
+      <li><a href="#m-waxing" data-open="m-waxing m-tints"><picture class="ph"><source type="image/avif" srcset="img/bubble-waxing-360.avif 360w, img/bubble-waxing-720.avif 720w, img/bubble-waxing-1200.avif 1200w" sizes="112px"><source type="image/webp" srcset="img/bubble-waxing-360.webp 360w, img/bubble-waxing-720.webp 720w, img/bubble-waxing-1200.webp 1200w" sizes="112px"><img src="img/bubble-waxing-720.jpg" srcset="img/bubble-waxing-360.jpg 360w, img/bubble-waxing-720.jpg 720w, img/bubble-waxing-1200.jpg 1200w" sizes="112px" width="1500" height="2000" alt="Clients relaxing in the salon&#x27;s massage chairs" loading="lazy" decoding="async"></picture><span>Waxing &amp; tints</span></a></li>
     </ul>
   </nav>
 
@@ -120,12 +120,13 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="menu-h">Prices</h2>
-        <p>Tap <b>Add</b> on anything you fancy and we’ll add up a rough total and time for your visit. Then book it on Fresha.</p>
+        <p><span data-js-only hidden>Tap <b>Add</b> on anything you fancy and we’ll add up a rough total and time for your visit. </span>Every service books on <a class="link" href="https://www.fresha.com/a/happy-beauty-nailspa-melbourne-363-high-street-z77mh6hz">Fresha</a>.</p>
       </div>
       <div class="menu-grid">
         <div class="menu-groups">
-          <details class="menu-group" id="m-builder" open data-group>
-  <summary><h3>Builder gel &amp; BIAB</h3><span class="count num">5</span></summary>
+          <section class="menu-group" id="m-builder" data-group>
+  <h3 class="group-h"><span class="group-title">Builder gel &amp; BIAB</span> <span class="count num">5</span></h3>
+  <div class="group-body" id="m-builder-body">
   <p class="menu-blurb">Strong, natural-looking nails that last.</p>
   <ul class="menu-list">
     <li data-name="Builder Gel – natural nails" data-min="45" data-price="75"><span class="svc">Builder Gel – natural nails</span><span class="dur num">45 min</span><span class="price num">from $75</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add Builder Gel – natural nails to your visit</span><span aria-hidden="true">Add</span></button></li>
@@ -134,17 +135,21 @@
     <li data-name="BIAB – natural nails" data-min="45" data-price="75"><span class="svc">BIAB – natural nails</span><span class="dur num">45 min</span><span class="price num">from $75</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add BIAB – natural nails to your visit</span><span aria-hidden="true">Add</span></button></li>
     <li data-name="BIAB – tips / extension" data-min="55" data-price="90"><span class="svc">BIAB – tips / extension</span><span class="dur num">55 min</span><span class="price num">from $90</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add BIAB – tips / extension to your visit</span><span aria-hidden="true">Add</span></button></li>
   </ul>
-</details>
-<details class="menu-group" id="m-gelx" open data-group>
-  <summary><h3>Gel-X</h3><span class="count num">2</span></summary>
+  </div>
+</section>
+<section class="menu-group" id="m-gelx" data-group>
+  <h3 class="group-h"><span class="group-title">Gel-X</span> <span class="count num">2</span></h3>
+  <div class="group-body" id="m-gelx-body">
   <p class="menu-blurb">Soft-gel extensions in any shape.</p>
   <ul class="menu-list">
     <li data-name="Aprés Gel-X – short" data-min="45" data-price="65"><span class="svc">Aprés Gel-X – short</span><span class="dur num">45 min</span><span class="price num">from $65</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add Aprés Gel-X – short to your visit</span><span aria-hidden="true">Add</span></button></li>
     <li data-name="Aprés Gel-X – long" data-min="50" data-price="75"><span class="svc">Aprés Gel-X – long</span><span class="dur num">50 min</span><span class="price num">from $75</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add Aprés Gel-X – long to your visit</span><span aria-hidden="true">Add</span></button></li>
   </ul>
-</details>
-<details class="menu-group" id="m-shellac" open data-group>
-  <summary><h3>Manicures &amp; shellac</h3><span class="count num">6</span></summary>
+  </div>
+</section>
+<section class="menu-group" id="m-shellac" data-group>
+  <h3 class="group-h"><span class="group-title">Manicures &amp; shellac</span> <span class="count num">6</span></h3>
+  <div class="group-body" id="m-shellac-body">
   <p class="menu-blurb">Classic care, shellac colour and French tips.</p>
   <ul class="menu-list">
     <li data-name="Manicure" data-min="30" data-price="35"><span class="svc">Manicure</span><span class="dur num">30 min</span><span class="price num">$35</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add Manicure to your visit</span><span aria-hidden="true">Add</span></button></li>
@@ -154,9 +159,11 @@
     <li data-name="Buffing &amp; polish" data-min="20" data-price="17"><span class="svc">Buffing &amp; polish</span><span class="dur num">20 min</span><span class="price num">from $17</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add Buffing &amp; polish to your visit</span><span aria-hidden="true">Add</span></button></li>
     <li data-name="Shellac soak-off" data-min="15" data-price="6"><span class="svc">Shellac soak-off</span><span class="dur num">15 min</span><span class="price num">from $6</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add Shellac soak-off to your visit</span><span aria-hidden="true">Add</span></button></li>
   </ul>
-</details>
-<details class="menu-group" id="m-pedicure" open data-group>
-  <summary><h3>Pedicures</h3><span class="count num">5</span></summary>
+  </div>
+</section>
+<section class="menu-group" id="m-pedicure" data-group>
+  <h3 class="group-h"><span class="group-title">Pedicures</span> <span class="count num">5</span></h3>
+  <div class="group-body" id="m-pedicure-body">
   <p class="menu-blurb">Massage chairs, a proper soak and a foot massage.</p>
   <ul class="menu-list">
     <li data-name="Spa pedicure" data-min="30" data-price="45"><span class="svc">Spa pedicure</span><span class="dur num">30 min</span><span class="price num">$45</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add Spa pedicure to your visit</span><span aria-hidden="true">Add</span></button></li>
@@ -165,9 +172,11 @@
     <li data-name="Manicure &amp; spa pedicure" data-min="60" data-price="70"><span class="svc">Manicure &amp; spa pedicure</span><span class="dur num">60 min</span><span class="price num">$70</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add Manicure &amp; spa pedicure to your visit</span><span aria-hidden="true">Add</span></button></li>
     <li data-name="Mani-pedi &amp; shellac" data-min="60" data-price="100"><span class="svc">Mani-pedi &amp; shellac</span><span class="dur num">60 min</span><span class="price num">from $100</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add Mani-pedi &amp; shellac to your visit</span><span aria-hidden="true">Add</span></button></li>
   </ul>
-</details>
-<details class="menu-group" id="m-sns" open data-group>
-  <summary><h3>SNS &amp; acrylic</h3><span class="count num">8</span></summary>
+  </div>
+</section>
+<section class="menu-group" id="m-sns" data-group>
+  <h3 class="group-h"><span class="group-title">SNS &amp; acrylic</span> <span class="count num">8</span></h3>
+  <div class="group-body" id="m-sns-body">
   <p class="menu-blurb">Dip powder and acrylic sets, refills and soak-offs.</p>
   <ul class="menu-list">
     <li data-name="SNS full set – single colour" data-min="40" data-price="65"><span class="svc">SNS full set – single colour</span><span class="dur num">40 min</span><span class="price num">from $65</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add SNS full set – single colour to your visit</span><span aria-hidden="true">Add</span></button></li>
@@ -179,9 +188,11 @@
     <li data-name="Acrylic refill" data-min="60" data-price="60"><span class="svc">Acrylic refill</span><span class="dur num">60 min</span><span class="price num">from $60</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add Acrylic refill to your visit</span><span aria-hidden="true">Add</span></button></li>
     <li data-name="Acrylic soak-off" data-min="20" data-price="22"><span class="svc">Acrylic soak-off</span><span class="dur num">20 min</span><span class="price num">from $22</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add Acrylic soak-off to your visit</span><span aria-hidden="true">Add</span></button></li>
   </ul>
-</details>
-<details class="menu-group" id="m-waxing" open data-group>
-  <summary><h3>Waxing</h3><span class="count num">12</span></summary>
+  </div>
+</section>
+<section class="menu-group" id="m-waxing" data-group>
+  <h3 class="group-h"><span class="group-title">Waxing</span> <span class="count num">12</span></h3>
+  <div class="group-body" id="m-waxing-body">
   <p class="menu-blurb">Quick, gentle waxing for brows, face and body.</p>
   <ul class="menu-list">
     <li data-name="Eyebrows" data-min="15" data-price="22"><span class="svc">Eyebrows</span><span class="dur num">15 min</span><span class="price num">$22</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add Eyebrows to your visit</span><span aria-hidden="true">Add</span></button></li>
@@ -197,24 +208,28 @@
     <li data-name="Men – back" data-min="20" data-price="50"><span class="svc">Men – back</span><span class="dur num">20 min</span><span class="price num">from $50</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add Men – back to your visit</span><span aria-hidden="true">Add</span></button></li>
     <li data-name="Men – full arm" data-min="25" data-price="55"><span class="svc">Men – full arm</span><span class="dur num">25 min</span><span class="price num">$55</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add Men – full arm to your visit</span><span aria-hidden="true">Add</span></button></li>
   </ul>
-</details>
-<details class="menu-group" id="m-tints" open data-group>
-  <summary><h3>Brows &amp; lashes</h3><span class="count num">2</span></summary>
+  </div>
+</section>
+<section class="menu-group" id="m-tints" data-group>
+  <h3 class="group-h"><span class="group-title">Brows &amp; lashes</span> <span class="count num">2</span></h3>
+  <div class="group-body" id="m-tints-body">
   <p class="menu-blurb">Tints that last for weeks.</p>
   <ul class="menu-list">
     <li data-name="Lash tint" data-min="15" data-price="28"><span class="svc">Lash tint</span><span class="dur num">15 min</span><span class="price num">$28</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add Lash tint to your visit</span><span aria-hidden="true">Add</span></button></li>
     <li data-name="Brow tint" data-min="10" data-price="22"><span class="svc">Brow tint</span><span class="dur num">10 min</span><span class="price num">$22</span><button type="button" class="add" aria-pressed="false" data-add hidden><span class="sr">Add Brow tint to your visit</span><span aria-hidden="true">Add</span></button></li>
   </ul>
-</details>
+  </div>
+</section>
 
           <p class="menu-note">Prices from the salon’s Fresha menu, 29 November 2026. Final price depends on length and design.</p>
         </div>
-        <aside class="receipt" aria-labelledby="receipt-h" data-receipt>
+        <aside class="receipt" aria-labelledby="receipt-h" data-receipt hidden>
           <svg class="brush" aria-hidden="true"><use href="#brush"/></svg>
           <h3 id="receipt-h">Your visit</h3>
-          <ul class="receipt-items" data-receipt-items><li class="empty">Nothing added yet.</li></ul>
-          <p class="receipt-total num" aria-live="polite" data-receipt-total>From $0 · about 0 min</p>
-          <a class="btn btn-primary" href="https://www.fresha.com/a/happy-beauty-nailspa-melbourne-363-high-street-z77mh6hz">Book these on Fresha</a>
+          <button type="button" class="review-toggle" aria-expanded="false" aria-controls="receipt-items" data-review>Review selections</button>
+          <ul class="receipt-items" id="receipt-items" data-receipt-items><li class="empty">Nothing added yet.</li></ul>
+          <p class="receipt-total num" data-receipt-total>From $0 · about 0 min</p>
+          <a class="btn btn-primary" href="https://www.fresha.com/a/happy-beauty-nailspa-melbourne-363-high-street-z77mh6hz">Book on Fresha</a>
           <p class="receipt-note">Coming with a friend? Fresha takes group bookings.</p>
           <button type="button" class="clear" data-clear hidden>Clear</button>
         </aside>
@@ -324,6 +339,7 @@
   <p class="preview-note">Website preview made for HAPPY Beauty &amp; Nailspa. Not the official site yet.</p>
 </footer>
 
+<p class="sr" role="status" data-say></p>
 <script src="main.js" defer></script>
 <script src="site.js" defer></script>
 </body>
