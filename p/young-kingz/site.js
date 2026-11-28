@@ -11,6 +11,7 @@
       toggle.setAttribute('aria-expanded', open); nav.classList.toggle('open', open);
       document.body.style.overflow = open ? 'hidden' : '';
       behind.forEach((el) => (open ? el.setAttribute('inert', '') : el.removeAttribute('inert')));
+      if (matchMedia('(max-width: 860px)').matches) nav.toggleAttribute('inert', !open);
       toggle.querySelector('.sr').textContent = open ? 'Close menu' : 'Menu';
       if (open) nav.querySelector('a')?.focus(); else if (refocus) toggle.focus();
     };
@@ -22,7 +23,7 @@
       const h = target?.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); setTimeout(() => h.focus({ preventScroll: true }), 50); }
     });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) set(false, true); });
-    matchMedia('(min-width: 861px)').addEventListener('change', (m) => { if (m.matches && isOpen()) set(false); });
+    matchMedia('(min-width: 861px)').addEventListener('change', (m) => { if (m.matches) { if (isOpen()) set(false); nav.removeAttribute('inert'); } });
   }
 
   // opening hours (Google Maps listing, 29 Nov 2026). day: 0 = Sunday. [open, close] in minutes; close 1440 = midnight
