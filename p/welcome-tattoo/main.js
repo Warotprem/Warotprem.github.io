@@ -5,7 +5,7 @@
   // mobile nav: focus moves into the menu, page behind is inert, Escape closes and returns focus (LESSONS)
   const toggle = document.querySelector('[data-nav-toggle]'), nav = document.querySelector('[data-nav]');
   if (toggle && nav) {
-    const behind = [document.querySelector('main'), document.querySelector('footer')].filter(Boolean);
+    const behind = [...document.querySelectorAll('main, footer, .skip, .brand, .header-cta')]; // everything except the open menu + its toggle (LESSONS #10)
     const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
     const set = (open, refocus) => {
       toggle.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); document.body.style.overflow = open ? 'hidden' : '';
@@ -13,7 +13,12 @@
       if (open) nav.querySelector('a')?.focus(); else if (refocus) toggle.focus();
     };
     toggle.addEventListener('click', () => set(!isOpen()));
-    nav.addEventListener('click', (e) => { if (e.target.closest('a') && isOpen()) set(false); });
+    nav.addEventListener('click', (e) => {
+      const a = e.target.closest('a'); if (!a || !isOpen()) return;
+      set(false);
+      const h = document.querySelector(a.getAttribute('href'))?.querySelector('h1, h2'); // land focus on the destination heading
+      if (h) { h.setAttribute('tabindex', '-1'); setTimeout(() => h.focus({ preventScroll: true }), 50); }
+    });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) set(false, true); });
     matchMedia('(min-width: 861px)').addEventListener('change', (m) => { if (m.matches && isOpen()) set(false); }); // menu open while widening
   }

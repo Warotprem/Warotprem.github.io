@@ -1,6 +1,5 @@
 // Welcome Tattoo: open-now line (Melbourne time), the get-what-you-get machine, flash zoom. Menu lives in main.js.
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // hours (Google Maps, 29 Nov 2026): day 0 = Sunday, [open, close] in minutes
   const H = { 0: [660, 1020], 1: null, 2: [630, 1110], 3: [630, 1110], 4: [630, 1110], 5: [630, 1110], 6: [630, 1110] };
@@ -32,32 +31,40 @@
 
   // the get-what-you-get machine
   const machine = document.querySelector('[data-machine]'), btn = document.querySelector('[data-turn]');
+  const say = document.querySelector('[data-machine-status]');
   const picks = [...document.querySelectorAll('[data-pick]')];
   if (machine && btn && picks.length > 1) {
+    btn.hidden = false; // only offered once it works (no-JS shows the static result)
     let current = Math.max(0, picks.findIndex((p) => !p.hidden)), busy = false;
+    const reduceNow = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     const show = (i) => {
-      picks.forEach((p, k) => { p.hidden = k !== i; p.classList.toggle('pop', k === i && !reduce); });
+      picks.forEach((p, k) => { p.hidden = k !== i; p.classList.toggle('pop', k === i && !reduceNow()); });
       current = i;
     };
     btn.addEventListener('click', () => {
       if (busy) return; busy = true;
+      btn.setAttribute('aria-disabled', 'true'); if (say) say.textContent = 'Turning the handle…';
       let next; do { next = Math.floor(Math.random() * picks.length); } while (next === current);
-      const done = () => { show(next); machine.classList.remove('turning'); btn.textContent = 'Turn it again'; busy = false; };
-      if (reduce) return done();
+      const done = () => {
+        show(next); machine.classList.remove('turning'); btn.textContent = 'Turn it again'; btn.removeAttribute('aria-disabled'); busy = false;
+        if (say) say.textContent = `You got: ${picks[next].querySelector('figcaption')?.textContent || 'a new design'}.`;
+      };
+      if (reduceNow()) return done();
       machine.classList.remove('turning'); void machine.offsetWidth; machine.classList.add('turning');
       setTimeout(done, 1100);
     });
   }
 
-  // flash wall: open a framed sheet larger in a native dialog
+  // flash wall: thumbnails are links to the big image; with <dialog> support they open in place
   const dlg = document.querySelector('[data-zoom-dialog]'), big = document.querySelector('[data-zoom-img]');
   if (dlg && big && typeof dlg.showModal === 'function') {
     let opener = null;
-    document.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => {
-      const img = b.querySelector('img');
-      const srcs = (img.getAttribute('srcset') || '').split(',').map((s) => s.trim().split(' ')[0]).filter(Boolean);
-      big.src = srcs[srcs.length - 1] || img.currentSrc || img.src;
-      big.alt = img.alt; opener = b; dlg.showModal();
+    document.querySelectorAll('a[data-zoom]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const img = a.querySelector('img'), webp = a.querySelector('source[type="image/webp"]');
+      const pickLast = (set) => (set || '').split(',').map((x) => x.trim().split(' ')[0]).filter(Boolean).pop();
+      big.src = pickLast(webp?.getAttribute('srcset')) || a.href;
+      big.alt = img?.alt || ''; opener = a; dlg.showModal();
     }));
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', () => { big.removeAttribute('src'); opener?.focus(); });

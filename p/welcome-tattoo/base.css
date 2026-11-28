@@ -84,3 +84,5 @@ section { padding-block: var(--s8); }
 .preview-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: .55rem var(--gutter) calc(.55rem + env(safe-area-inset-bottom, 0px)); font-size: .78rem; text-align: center; background: rgba(17,17,17,.88); color: #fff; backdrop-filter: blur(6px); }
 .preview-bar a { color: #fff; }
 form[data-preview-form] [type="submit"] { opacity: .6; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) { .js .nav, .js .nav.open, .nav-toggle i, .nav-toggle i::before, .nav-toggle i::after { transition: none !important; transform: none !important; } } /* nav-reduce (LESSONS) */
