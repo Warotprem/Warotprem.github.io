@@ -33,6 +33,7 @@
   if (form && out) {
     document.documentElement.classList.add('js-builder');
     form.hidden = false; out.hidden = false;
+    const copy = out.querySelector('[data-copy]'), note = out.querySelector('[data-copy-note]');
     const msgEl = out.querySelector('[data-msg]'), sms = out.querySelector('[data-sms]'), suburb = form.querySelector('[data-suburb]');
     const val = (n) => (form.elements[n]?.value || '').trim();
     const build = () => {
@@ -47,13 +48,14 @@
       sms.href = `sms:+61423569377?&body=${encodeURIComponent(msg)}`; // ?&body= works on iOS and Android (LESSONS #2: test on real phones)
       return msg;
     };
-    form.addEventListener('input', build); form.addEventListener('change', build);
+    const live = document.querySelector('[data-live]');
+    const say = (t) => { if (!live) return; live.textContent = ''; setTimeout(() => (live.textContent = t), 60); };
+    form.addEventListener('input', () => { build(); note.textContent = ''; }); form.addEventListener('change', () => { build(); note.textContent = ''; });
     form.addEventListener('submit', (e) => e.preventDefault());
     build();
-    const copy = out.querySelector('[data-copy]'), note = out.querySelector('[data-copy-note]');
     copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(build()); note.textContent = 'Copied. Paste it into a text, WhatsApp or email.'; }
-      catch { note.textContent = 'Copying isn’t available here. Select the message above and copy it.'; }
+      try { await navigator.clipboard.writeText(build()); note.textContent = 'Copied. Paste it into a text message.'; say('Message copied'); }
+      catch { note.textContent = 'Copying isn’t available here. Select the message above and copy it.'; say('Copying is not available. Select the message and copy it.'); }
     });
   }
 })();
