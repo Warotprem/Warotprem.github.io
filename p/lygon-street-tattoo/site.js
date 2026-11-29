@@ -55,6 +55,7 @@
       const cols = getComputedStyle(roster).gridTemplateColumns.split(' ').length;
       const map = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + cols, ArrowUp: i - cols, Home: 0, End: tabs.length - 1 };
       if (!(e.key in map)) return;
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && cols >= tabs.length) return; // one row: let the page scroll
       e.preventDefault();
       let n = map[e.key]; if (n < 0) n = (n + tabs.length) % tabs.length; if (n >= tabs.length) n = n % tabs.length;
       select(n, true);

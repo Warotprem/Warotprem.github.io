@@ -5,7 +5,7 @@
   // mobile nav: focus moves into the menu, page behind is inert, Escape closes and returns focus (LESSONS)
   const toggle = document.querySelector('[data-nav-toggle]'), nav = document.querySelector('[data-nav]');
   if (toggle && nav) {
-    const behind = [...document.querySelectorAll('main, footer, .skip, .brand, .header-cta')]; // everything except the open menu + its toggle (LESSONS #10)
+    const behind = [...document.querySelectorAll('main, footer, .skip, .brand, .header-cta')].filter((el) => !nav.contains(el)); // everything except the open menu + its toggle (LESSONS #10)
     const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
     const mobile = matchMedia('(max-width: 860px)');
     const set = (open, refocus) => {

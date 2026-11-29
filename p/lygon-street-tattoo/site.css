@@ -23,6 +23,7 @@ h1, h3 { font-family: var(--font-body); }
 .px { font-family: var(--font-display); font-weight: 500; letter-spacing: 0; line-height: 1.05; }
 h2.px { font-size: var(--step-4); }
 :focus-visible { outline-color: var(--accent); }
+.btn-primary:focus-visible, .btn-gold:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; } /* gold ring on a gold button is invisible */
 .link { color: var(--fg); font-weight: 500; text-decoration-color: var(--accent); text-decoration-thickness: 1px; }
 .link:hover { text-decoration-thickness: 2px; }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -180,3 +181,5 @@ blockquote footer { color: var(--muted); font-size: var(--step--1); margin-top: 
 .site-footer p { color: var(--muted); }
 .site-footer .footer-name { color: var(--fg); }
 .preview-note { text-align: center; margin-inline: auto; font-size: var(--step--1); margin-top: var(--s5); padding-inline: var(--gutter); }
+
+@media (prefers-reduced-motion: reduce) { .roster [role="tab"] img { transition: none; } }

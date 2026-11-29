@@ -88,3 +88,5 @@ form[data-preview-form] [type="submit"] { opacity: .6; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .js .nav, .js .nav.open, .nav-toggle i, .nav-toggle i::before, .nav-toggle i::after { transition: none !important; transform: none !important; } } /* nav-reduce (LESSONS) */
 
 .btn > .hide-xs, .btn > span:not(.sr) { margin: 0; } .header-cta { gap: 0; white-space: pre; } /* btn-gap-fix: an inline <span> inside a flex .btn gets the .5em gap as an extra space (LESSONS #29) */
+
+html:not(.js) .site-header { height: auto; min-height: var(--header-h); flex-wrap: wrap; padding-block: .5rem; } html:not(.js) .nav { flex-wrap: wrap; gap: .5rem 1rem; } /* no-JS: links wrap instead of being clipped (Codex E08) */
