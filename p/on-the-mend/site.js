@@ -16,7 +16,7 @@
     const n = now(); if (!n) return;
     if (status && text) {
       const t = HOURS[n.day]; let msg, open = false;
-      if (t && n.min >= t[0] && n.min < t[1]) { open = true; msg = `Open now till ${fmt(t[1])}`; }
+      if (t && n.min >= t[0] && n.min < t[1]) { open = true; msg = `Open now till ${fmt(t[1])}, by appointment`; }
       else if (t && n.min < t[0]) msg = `Opens today at ${fmt(t[0])}`;
       else { let d = n.day, k = 0; do { d = (d + 1) % 7; k++; } while (!HOURS[d] && k < 7); msg = `Closed now, opens ${k === 1 ? 'tomorrow' : DAYS[d]} at ${fmt(HOURS[d][0])}`; }
       text.textContent = msg; status.classList.toggle('is-open', open);

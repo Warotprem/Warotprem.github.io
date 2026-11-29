@@ -90,3 +90,5 @@ form[data-preview-form] [type="submit"] { opacity: .6; cursor: not-allowed; }
 .btn > .hide-xs, .btn > span:not(.sr) { margin: 0; } .header-cta { gap: 0; white-space: pre; } /* btn-gap-fix: an inline <span> inside a flex .btn gets the .5em gap as an extra space (LESSONS #29) */
 
 html:not(.js) .site-header { position: static; height: auto; min-height: var(--header-h); flex-wrap: wrap; padding-block: .5rem; } html:not(.js) .nav { flex-wrap: wrap; gap: .5rem 1rem; } /* no-JS: links wrap instead of being clipped (Codex E08) */
+
+figure > picture { display: block; width: 100%; height: 100%; } /* <picture> must fill fixed-ratio figures or crops break (LESSONS #54) */
