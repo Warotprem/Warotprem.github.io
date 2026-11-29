@@ -39,14 +39,15 @@
     const render = () => {
       const base = form.querySelector('input[name="base"]:checked');
       const canMani = base.dataset.mani === '1';
-      maniRow.hidden = !canMani; if (!canMani) mani.checked = false;
+      maniRow.hidden = !canMani; let dropped = false; if (!canMani && mani.checked) { mani.checked = false; dropped = true; }
       const items = [[base.dataset.name, +base.value]];
-      form.querySelectorAll('input[name="fin"]:checked').forEach((f) => items.push([f.dataset.name, +f.value]));
+      const fin = form.querySelector('input[name="fin"]:checked'); if (fin && +fin.value) items.push([fin.dataset.name, +fin.value]);
+      form.querySelectorAll('input[name="ext"]:checked').forEach((f) => items.push([f.dataset.name, +f.value]));
       if (mani.checked) items.push(['Express manicure', 10]);
       list.replaceChildren(...items.map(([n, p], i) => { const li = document.createElement('li'); const a = document.createElement('span'); a.textContent = n; const b = document.createElement('span'); b.className = 'num'; b.textContent = (i ? '+$' : '$') + p; li.append(a, b); return li; }));
       const sum = items.reduce((s, [, p]) => s + p, 0);
       total.textContent = '$' + sum;
-      if (live && lastTotal !== null && sum !== lastTotal) { clearTimeout(t); t = setTimeout(() => { live.textContent = ''; setTimeout(() => (live.textContent = `Total $${sum}`), 50); }, 400); }
+      if (live && lastTotal !== null && sum !== lastTotal) { clearTimeout(t); live.textContent = ''; const note = dropped ? ' (express manicure removed: not offered with shellac)' : ''; t = setTimeout(() => { live.textContent = `Estimated total ${total.textContent}${note}`; }, 400); }
       lastTotal = sum;
     };
     form.addEventListener('change', render);

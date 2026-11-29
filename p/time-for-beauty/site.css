@@ -87,9 +87,9 @@ legend { font-weight: 650; padding: 0; margin-bottom: .6rem; }
 .tally-total { display: flex; justify-content: space-between; font-family: var(--font-display); font-size: var(--step-3); }
 @media (min-width: 900px) {
   .build-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-template-areas: "copy copy" "form tally"; column-gap: var(--s6); }
-  .build-copy { grid-area: copy; } .builder { grid-area: form; } .tally { grid-area: tally; position: sticky; top: calc(var(--header-h) + 1rem); }
+  .build-copy { grid-area: copy; } .builder { grid-area: form; align-self: start; } .tally { grid-area: tally; align-self: start; position: sticky; top: calc(var(--header-h) + 1rem); }
 }
-@media (forced-colors: active) { .swatches input:checked + span, .mani input:checked + span { outline: 3px solid CanvasText; outline-offset: -5px; } }
+@media (forced-colors: active) { .swatches input:checked + span, .mani input:checked + span { border: 3px solid Highlight; } .swatches input:focus-visible + span, .mani input:focus-visible + span { outline: 3px solid CanvasText; outline-offset: 3px; } }
 
 /* nail art wall */
 .sec-head { display: grid; gap: var(--s3); margin-bottom: var(--s5); max-width: 62ch; }
@@ -106,12 +106,12 @@ legend { font-weight: 650; padding: 0; margin-bottom: .6rem; }
 .price-groups details { border-top: 2px solid var(--timber); padding-block: var(--s3); }
 .price-groups summary { font-family: var(--font-display); font-size: var(--step-2); cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; list-style: none; }
 .price-groups summary::-webkit-details-marker { display: none; }
-.price-groups summary::after { content: "+"; font-family: var(--font-body); font-size: 1.4rem; color: var(--accent); }
-.price-groups details[open] summary::after { content: "–"; }
+.price-groups summary::after { content: "+" / ""; font-family: var(--font-body); font-size: 1.4rem; color: var(--accent); }
+.price-groups details[open] summary::after { content: "–" / ""; }
 .price-groups table { width: 100%; border-collapse: collapse; margin-top: var(--s2); font-variant-numeric: tabular-nums; }
 .price-groups td { padding: .5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .price-groups td:last-child { text-align: right; padding-left: 1rem; font-weight: 600; }
-@media (min-width: 900px) { .price-groups { grid-template-columns: 1fr 1fr; align-items: start; } }
+@media (min-width: 900px) { .price-groups { display: block; columns: 2; column-gap: var(--s6); } .price-groups details { break-inside: avoid; } }
 
 /* salon */
 .salon-grid { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
@@ -150,3 +150,6 @@ legend { font-weight: 650; padding: 0; margin-bottom: .6rem; }
 .site-footer p { color: var(--muted); }
 .site-footer .footer-name { color: var(--fg); }
 .preview-note { text-align: center; margin: var(--s5) auto 0; font-size: var(--step--1); padding-inline: var(--gutter); }
+
+.tally .small { font-size: 1rem; }
+@media (min-width: 600px) and (max-width: 899px) { .hero-strip { grid-auto-columns: 45%; } }
