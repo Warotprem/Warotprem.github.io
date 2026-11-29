@@ -1,0 +1,125 @@
+/* Galda Smash Repairs: "honest local panel shop". Paper white, charcoal ink, Galda red (their logo),
+   job-card details. Big Shoulders Display + Public Sans. */
+@font-face { font-family: "Big Shoulders Display"; src: url(fonts/big-shoulders-display.woff2) format("woff2"); font-weight: 500 800; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url(fonts/public-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --bg: oklch(0.975 0.004 90);
+  --surface: oklch(0.94 0.006 260);
+  --fg: oklch(0.21 0.01 260);
+  --muted: oklch(0.45 0.01 260);
+  --line: oklch(0.86 0.006 260);
+  --accent: oklch(0.52 0.2 27);
+  --accent-fg: oklch(0.985 0.003 90);
+  --font-display: "Big Shoulders Display", Impact, sans-serif;
+  --font-body: "Public Sans", system-ui, sans-serif;
+  --radius: 2px;
+}
+body { font-synthesis: none; }
+h1, h2 { font-weight: 800; text-transform: uppercase; letter-spacing: .005em; line-height: .95; }
+h2 { font-size: var(--step-5); }
+h3 { font-family: var(--font-body); font-weight: 700; font-size: var(--step-1); }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.link { font-weight: 600; text-decoration-color: var(--accent); }
+.small { color: var(--muted); }
+:focus-visible { outline-color: var(--accent); }
+.btn-primary:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.btn-ghost { background: transparent; border: 2px solid var(--fg); }
+@media (hover: hover) and (pointer: fine) { .btn-primary:hover { background: oklch(0.46 0.19 27); } .btn-ghost:hover { background: var(--fg); color: var(--bg); } }
+
+.site-header { background: var(--bg); border-bottom: 3px solid var(--fg); }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; text-transform: uppercase; text-decoration: none; letter-spacing: .02em; }
+.brand .g { color: var(--accent); }
+.brand-sub { font-family: var(--font-body); font-size: .8rem; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
+.nav a:not(.btn) { text-decoration: none; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+.nav a:not(.btn):hover { color: var(--accent); }
+
+/* hero: type-led stack + car strip */
+.hero { padding-block: var(--s6) 0; }
+.kicker { font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; font-size: var(--step--1); }
+.hero h1 { font-size: clamp(3.2rem, 1.5rem + 8vw, 8.5rem); max-width: 10ch; margin-top: var(--s2); }
+.hero-row { display: grid; gap: var(--s4); margin-top: var(--s4); }
+.hero-line { font-size: var(--step-1); color: var(--muted); max-width: 40ch; }
+.hero-side { display: grid; gap: var(--s3); }
+.stat { display: flex; align-items: baseline; gap: .6rem; font-weight: 600; }
+.stat .big { font-family: var(--font-display); font-weight: 800; font-size: 3.4rem; line-height: 1; color: var(--accent); }
+.status { display: flex; align-items: center; gap: .55rem; font-weight: 600; }
+.status .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
+.status.is-open .dot { background: oklch(0.6 0.15 150); }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.hero-strip { margin-top: var(--s6); display: grid; grid-auto-flow: column; grid-auto-columns: 80%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; border-bottom: 3px solid var(--fg); padding-bottom: var(--s5); }
+.hero-strip::-webkit-scrollbar { display: none; }
+.hero-strip figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; scroll-snap-align: start; background: var(--surface); }
+.hero-strip picture, .hero-strip img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 600px) and (max-width: 899px) { .hero-strip { grid-auto-columns: 45%; } }
+@media (min-width: 900px) {
+  .hero-row { grid-template-columns: 1.2fr 1fr; align-items: start; }
+  .hero-strip { grid-auto-flow: initial; grid-template-columns: repeat(3, 1fr); overflow: visible; max-width: var(--max); margin-inline: auto; }
+}
+
+/* what's the damage (signature): job-card tabs */
+.damage { background: var(--surface); }
+.sec-head { display: grid; gap: var(--s3); margin-bottom: var(--s5); max-width: 60ch; }
+.sec-head p { color: var(--muted); }
+.jobs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--s4); }
+.jobs [role="tab"] { min-height: 48px; padding: .6rem 1.1rem; border: 2px solid var(--fg); background: var(--bg); font-weight: 700; cursor: pointer; border-radius: var(--radius); }
+.jobs [role="tab"][aria-selected="true"] { background: var(--fg); color: var(--bg); }
+.jobs [role="tab"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cards { display: grid; gap: var(--s3); }
+.card { background: var(--bg); border: 2px solid var(--fg); padding: var(--s5) var(--s4); position: relative; }
+.card::before { content: "Job card"; position: absolute; top: -.8rem; left: var(--s4); background: var(--accent); color: var(--accent-fg); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .15rem .6rem; }
+.card h3 { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: var(--step-3); }
+.card blockquote { margin: var(--s3) 0 0; }
+.card blockquote p { font-size: var(--step-2); line-height: 1.3; max-width: 40ch; }
+blockquote footer { color: var(--muted); font-size: var(--step--1); margin-top: .4rem; }
+.js-tabs .card[hidden] { display: none !important; }
+@media (prefers-reduced-motion: no-preference) { .js-tabs .card.swap { animation: swap .18s var(--ease-out); } }
+@keyframes swap { from { opacity: 0; transform: translateY(6px); } }
+.damage-cta { margin-top: var(--s5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); font-weight: 600; }
+
+/* how quotes work */
+.how-grid { display: grid; gap: var(--s5); }
+.lead { font-size: var(--step-1); margin-top: var(--s3); max-width: 42ch; }
+.how-list { list-style: none; margin: 0; padding: 0; }
+.how-list li { border-top: 3px solid var(--fg); padding-block: var(--s4); display: grid; gap: var(--s2); }
+.how-list li:last-child { border-bottom: 3px solid var(--fg); }
+.how-list blockquote { margin: 0; }
+@media (min-width: 900px) { .how-grid { grid-template-columns: 1fr 1.2fr; gap: var(--s7); } }
+
+/* cars */
+.cars { background: var(--surface); }
+.car-wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.car-wall li { aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg); }
+.car-wall picture, .car-wall img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) { .car-wall { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
+
+/* reviews */
+.reviews-grid { display: grid; gap: var(--s6); }
+.reviews blockquote { margin: 0; }
+.big { margin-top: var(--s4) !important; }
+.big p { font-size: var(--step-3); font-weight: 600; line-height: 1.2; }
+.quotes { list-style: none; margin: 0; padding: 0; }
+.quotes li { padding-block: var(--s4); border-top: 1px solid var(--line); }
+.quotes li:last-child { border-bottom: 1px solid var(--line); }
+@media (min-width: 900px) { .reviews-grid { grid-template-columns: 1.2fr 1fr; gap: var(--s7); align-items: end; } }
+
+/* visit */
+.visit { background: var(--fg); color: var(--bg); }
+.visit h2, .visit h3 { color: var(--bg); }
+.visit-grid { display: grid; gap: var(--s6); }
+.visit-grid > div { display: grid; gap: var(--s3); align-content: start; }
+.addr { font-size: var(--step-2); font-weight: 700; }
+.visit-ctas { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.visit .btn-ghost { border-color: var(--bg); color: var(--bg); }
+.visit .small { color: oklch(0.82 0.01 260); }
+.visit :focus-visible { outline-color: var(--bg); }
+.visit .hours td { border-bottom-color: oklch(0.36 0.01 260); }
+.visit .hours tr.today td { color: oklch(0.75 0.14 27); font-weight: 700; }
+@media (min-width: 900px) { .visit-grid { grid-template-columns: 1.2fr 1fr; gap: var(--s7); } }
+@media (hover: hover) and (pointer: fine) { .visit .btn-ghost:hover { background: var(--bg); color: var(--fg); } }
+
+.site-footer { padding-block: var(--s5); border-top: 3px solid var(--accent); }
+.site-footer .wrap { display: grid; gap: .3rem; }
+.footer-name { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: var(--step-2); }
+.site-footer p { color: var(--muted); }
+.site-footer .footer-name { color: var(--fg); }
+.preview-note { text-align: center; margin: var(--s4) auto 0; font-size: var(--step--1); padding-inline: var(--gutter); }
