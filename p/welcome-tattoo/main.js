@@ -18,7 +18,7 @@
     nav.addEventListener('click', (e) => {
       const a = e.target.closest('a'); if (!a || !isOpen()) return;
       set(false);
-      const h = document.querySelector(a.getAttribute('href'))?.querySelector('h1, h2'); // land focus on the destination heading
+      const href = a.getAttribute('href'); const h = href && href.startsWith('#') && href.length > 1 ? document.querySelector(href)?.querySelector('h1, h2') : null; // external links (e.g. booking) just navigate // land focus on the destination heading
       if (h) { h.setAttribute('tabindex', '-1'); setTimeout(() => h.focus({ preventScroll: true }), 50); }
     });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) set(false, true); });
