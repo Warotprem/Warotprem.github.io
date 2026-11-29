@@ -19,7 +19,7 @@
     nav.addEventListener('click', (e) => {
       const a = e.target.closest('a'); if (!a || !isOpen()) return;
       set(false);
-      const target = document.querySelector(a.getAttribute('href'));
+      const href = a.getAttribute('href'); const target = href && href.startsWith('#') && href.length > 1 ? document.querySelector(href) : null;
       const h = target?.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); setTimeout(() => h.focus({ preventScroll: true }), 50); }
     });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) set(false, true); });
