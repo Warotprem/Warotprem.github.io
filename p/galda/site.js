@@ -43,7 +43,7 @@
       if (focus) tabs[i].focus();
     };
     select(0);
-    list.addEventListener('click', (e) => { const t = e.target.closest('[role="tab"]'); if (t) select(tabs.indexOf(t)); });
+    list.addEventListener('click', (e) => { const t = e.target.closest('[role="tab"]'); if (t) select(tabs.indexOf(t), true); });
     list.addEventListener('keydown', (e) => {
       const i = tabs.indexOf(document.activeElement); if (i < 0) return;
       const map = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 };
